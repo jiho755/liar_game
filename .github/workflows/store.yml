@@ -262,7 +262,7 @@ jobs:
             OUT_V="$(jarsigner -verify "$f" 2>&1 || true)"
             echo "$OUT_V" | head -5
             grep -q "jar verified" <<<"$OUT_V" || { echo "::error::AAB 서명 검증 실패: $f"; exit 1; }
-            keytool -printcert -jarfile "$f" | grep -E "Owner|SHA256" || true
+            keytool -printcert -jarfile "$f" | grep -E "Owner|SHA1|SHA256" || true  # SHA1 은 Play Console 오류 메시지의 지문과 대조용
           done
 
       - name: Upload AAB
