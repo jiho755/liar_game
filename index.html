@@ -87,6 +87,10 @@ details ol{margin:4px 0 0;padding-left:22px;font-size:17px}
 .verse{font-size:24px;font-weight:700;color:var(--ink)}
 .note{font-size:16px;color:var(--cream2);font-weight:500;text-shadow:0 1px 0 rgba(40,70,25,.4)}
 .card .note{color:var(--ink2);text-shadow:none;font-weight:400}
+.cdmask{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(40,60,28,.86);animation:fade .15s}
+.cdnum{font-family:var(--jua);font-size:min(52vw,230px);line-height:1;color:var(--cream);text-shadow:0 6px 0 rgba(0,0,0,.15);animation:cdpop .8s ease-out both}
+@keyframes cdpop{0%{opacity:0;transform:scale(1.6)}22%{opacity:1}100%{opacity:.9;transform:scale(.88)}}
+@media (prefers-reduced-motion:reduce){.cdnum,.cdmask{animation:none}}
 .mask{position:fixed;inset:0;background:rgba(40,60,28,.6);display:flex;align-items:center;justify-content:center;padding:24px;z-index:10;animation:fade .2s}
 .dlg{background:var(--cream);color:var(--ink);border:1.5px solid var(--line);border-radius:18px;padding:22px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px;text-align:center}
 .dlg .btn{background:var(--olive);color:var(--cream);box-shadow:none}
@@ -863,7 +867,7 @@ ko:{
  'rev.word':'제시어','rev.cat':'카테고리 · {cat}','rev.liar':'당신은 라이어입니다','rev.hide':'확인했어요 · 가리고 넘기기',
  'vote.title':'투표','vote.first':'{n}번부터 한 사람씩 돌아가며 설명한 후 투표하세요.',
  'vote.count':'“하나, 둘, 셋” 하면<br>동시에 라이어를 지목하세요',
- 'vote.label':'가장 많은 표를 받은 사람','vote.pick':' ({n}명 선택)','vote.reveal':'공개',
+ 'vote.label':'가장 많은 표를 받은 사람','vote.pick':' ({n}명 선택)',
  'pn':'{n}번','names':p=>p.list.map(n=>n+'번').join(', '),
  'rl.found':'라이어를 찾았어요!','rl.is':'라이어는','rl.partial':'라이어를 모두 찾지 못했어요. 라이어는',
  'rl.win':'라이어 승리!','rl.guessBtn':'라이어의 정답 기회','rl.revealWord':'제시어 공개',
@@ -897,7 +901,7 @@ en:{
  'rev.word':'Secret word','rev.cat':'Category · {cat}','rev.liar':'You’re the liar!','rev.hide':'Got It · Hide & Pass',
  'vote.title':'Vote','vote.first':'Player {n} starts. Go around giving clues, then vote.',
  'vote.count':'On “1, 2, 3,”<br>everyone points at the liar!',
- 'vote.label':'Most votes','vote.pick':' (pick\u00a0{n})','vote.reveal':'Reveal',
+ 'vote.label':'Most votes','vote.pick':' (pick\u00a0{n})',
  'pn':'#{n}','names':p=>p.list.map(n=>'#'+n).join(', '),
  'rl.found':p=>p.c>1?'You caught all the liars!':'You caught the liar!',
  'rl.is':p=>p.c>1?'The liars are':'The liar is','rl.partial':'You missed some liars. The liars are',
@@ -1092,19 +1096,31 @@ function voteScreen(){
   <h2>${t('vote.title')}</h2>
   <p class="note" style="text-align:center;margin:0;font-size:16px;word-break:keep-all">${t('vote.first',{n:g.first+1})}</p>
   <p class="sub" style="font-size:19px;color:var(--cream)">${t('vote.count')}</p>
-  <div class="card"><div class="label">${t('vote.label')}${need>1?t('vote.pick',{n:need}):''}</div><div class="${gridCls()}">${btns}</div></div>
-  <div class="spacer"></div>
-  <button class="btn olive" id="rv" disabled>${t('vote.reveal')}</button>`);
+  <div class="card"><div class="label">${t('vote.label')}${need>1?t('vote.pick',{n:need}):''}</div><div class="${gridCls()}">${btns}</div></div>`);
   bindHome();
-  const rv=document.getElementById('rv');
+  g.cd=0;
   document.querySelectorAll('.pbtn').forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,k=g.sel.indexOf(i);
     if(k>=0)g.sel.splice(k,1);
     else{if(g.sel.length>=need){if(need===1)g.sel=[];else g.sel.shift();}g.sel.push(i);}
     document.querySelectorAll('.pbtn').forEach(x=>x.className='pbtn'+(g.sel.includes(+x.dataset.i)?' on':''));
-    rv.disabled=g.sel.length!==need;
+    if(g.sel.length===need)voteCountdown();   /* 필요한 수만큼 고르면 3·2·1 후 결과로 */
   });
-  rv.onclick=revealLiars;
+}
+/* 투표 선택 완료 → 3, 2, 1 카운트다운 → 결과 화면 */
+function voteCountdown(){
+  if(g.cd)return;g.cd=1;
+  const m=document.createElement('div');m.className='cdmask';m.innerHTML='<div class="cdnum"></div>';
+  document.body.appendChild(m);
+  const num=m.firstChild;let n=3;
+  (function step(){
+    if(!m.isConnected){g.cd=0;return;}
+    if(n===0){m.remove();g.cd=0;revealLiars();return;}
+    num.textContent=n;n--;
+    num.style.animation='none';void num.offsetWidth;num.style.animation='';
+    A.sfx.tok();
+    setTimeout(step,800);
+  })();
 }
 
 /* 6. reveal */
