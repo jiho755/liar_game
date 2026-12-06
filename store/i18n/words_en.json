@@ -935,6 +935,46 @@
   [
    "Street Called Straight",
    "Acts 9:11"
+  ],
+  [
+   "Red Sea",
+   "Exod 14:21-22"
+  ],
+  [
+   "Dead Sea",
+   "Gen 14:3"
+  ],
+  [
+   "Kadesh Barnea",
+   "Num 13:26"
+  ],
+  [
+   "Gilead",
+   "Gen 37:25"
+  ],
+  [
+   "Cave of Adullam",
+   "1 Sam 22:1"
+  ],
+  [
+   "Empty Tomb",
+   "Matt 28:5-6"
+  ],
+  [
+   "Pilate's Praetorium",
+   "John 18:28"
+  ],
+  [
+   "Zoar",
+   "Gen 19:22-23"
+  ],
+  [
+   "Solomon's Colonnade",
+   "John 10:23"
+  ],
+  [
+   "Road to Jericho",
+   "Luke 10:30"
   ]
  ],
  "사건": [
@@ -3251,6 +3291,214 @@
   [
    "Dragon",
    ""
+  ],
+  [
+   "Gazelle",
+   ""
+  ],
+  [
+   "Wild Goat",
+   ""
+  ],
+  [
+   "Rabbit",
+   ""
+  ],
+  [
+   "Bat",
+   ""
+  ],
+  [
+   "Falcon",
+   ""
+  ],
+  [
+   "Swallow",
+   ""
+  ],
+  [
+   "Stork",
+   ""
+  ],
+  [
+   "Crane",
+   ""
+  ],
+  [
+   "Pelican",
+   ""
+  ],
+  [
+   "Hen",
+   ""
+  ],
+  [
+   "Young Lion",
+   ""
+  ],
+  [
+   "Lioness",
+   ""
+  ],
+  [
+   "Wild Ox",
+   ""
+  ],
+  [
+   "Scapegoat",
+   ""
+  ],
+  [
+   "Passover Lamb",
+   ""
+  ],
+  [
+   "Speckled Goats",
+   ""
+  ],
+  [
+   "Hedgehog",
+   ""
+  ],
+  [
+   "Mole",
+   ""
+  ],
+  [
+   "Lizard",
+   ""
+  ],
+  [
+   "Flea",
+   ""
+  ],
+  [
+   "Moth",
+   ""
+  ],
+  [
+   "Maggots",
+   ""
+  ],
+  [
+   "Worm",
+   ""
+  ],
+  [
+   "Swarm of Locusts",
+   ""
+  ],
+  [
+   "Spider",
+   ""
+  ],
+  [
+   "Snail",
+   ""
+  ],
+  [
+   "Fish",
+   ""
+  ],
+  [
+   "Fish with the Coin",
+   ""
+  ],
+  [
+   "He-Goat",
+   ""
+  ],
+  [
+   "Dove of the Spirit",
+   ""
+  ],
+  [
+   "Jackal",
+   ""
+  ],
+  [
+   "Balaam's Donkey",
+   ""
+  ],
+  [
+   "Horses of Fire",
+   ""
+  ],
+  [
+   "Red Horse",
+   ""
+  ],
+  [
+   "Black Horse",
+   ""
+  ],
+  [
+   "Pale Horse",
+   ""
+  ],
+  [
+   "Beast from the Sea",
+   ""
+  ],
+  [
+   "Four Living Creatures",
+   ""
+  ],
+  [
+   "Spotted Sheep",
+   ""
+  ],
+  [
+   "Young Goat",
+   ""
+  ],
+  [
+   "Gnat",
+   ""
+  ],
+  [
+   "Red Heifer",
+   ""
+  ],
+  [
+   "Brood of Vipers",
+   ""
+  ],
+  [
+   "Elijah's Ravens",
+   ""
+  ],
+  [
+   "Pair of Doves",
+   ""
+  ],
+  [
+   "Two Sparrows",
+   ""
+  ],
+  [
+   "Daniel's Four Beasts",
+   ""
+  ],
+  [
+   "Two-Horned Ram",
+   ""
+  ],
+  [
+   "Ram in the Thicket",
+   ""
+  ],
+  [
+   "Bear and Lion",
+   ""
+  ],
+  [
+   "Heron",
+   ""
+  ],
+  [
+   "Mother Eagle",
+   ""
   ]
  ],
  "성경 속 음식": [
@@ -3404,6 +3652,254 @@
   ],
   [
    "Fig Cakes",
+   ""
+  ],
+  [
+   "Quail Meat",
+   ""
+  ],
+  [
+   "Passover Meal",
+   ""
+  ],
+  [
+   "Supper at Emmaus",
+   ""
+  ],
+  [
+   "Milk",
+   ""
+  ],
+  [
+   "Butter",
+   ""
+  ],
+  [
+   "Dates",
+   ""
+  ],
+  [
+   "Lentils",
+   ""
+  ],
+  [
+   "Mint and Dill",
+   ""
+  ],
+  [
+   "Dinner at Bethany",
+   ""
+  ],
+  [
+   "New Wine",
+   ""
+  ],
+  [
+   "Water Turned into Wine",
+   ""
+  ],
+  [
+   "Five Barley Loaves",
+   ""
+  ],
+  [
+   "Bread of Affliction",
+   ""
+  ],
+  [
+   "Bread and Wine",
+   ""
+  ],
+  [
+   "Wine Mixed with Gall",
+   ""
+  ],
+  [
+   "Wine Mixed with Myrrh",
+   ""
+  ],
+  [
+   "Cup of Cold Water",
+   ""
+  ],
+  [
+   "Millet",
+   ""
+  ],
+  [
+   "Fine Flour",
+   ""
+  ],
+  [
+   "Dough",
+   ""
+  ],
+  [
+   "Sheaf of Grain",
+   ""
+  ],
+  [
+   "Pomegranate Juice",
+   ""
+  ],
+  [
+   "Honeycomb",
+   ""
+  ],
+  [
+   "Young Goat Dish",
+   ""
+  ],
+  [
+   "Savory Stew",
+   ""
+  ],
+  [
+   "Venison",
+   ""
+  ],
+  [
+   "Locusts and Wild Honey",
+   ""
+  ],
+  [
+   "Food Sacrificed to Idols",
+   ""
+  ],
+  [
+   "Firstfruits",
+   ""
+  ],
+  [
+   "Breakfast on the Beach",
+   ""
+  ],
+  [
+   "Wedding Banquet",
+   ""
+  ],
+  [
+   "Fruit of the Vine",
+   ""
+  ],
+  [
+   "Walnuts",
+   ""
+  ],
+  [
+   "Wormwood",
+   ""
+  ],
+  [
+   "Poisonous Gourds",
+   ""
+  ],
+  [
+   "Widow's Flour and Oil",
+   ""
+  ],
+  [
+   "Bread Brought by Ravens",
+   ""
+  ],
+  [
+   "Cinnamon",
+   ""
+  ],
+  [
+   "Bitter Water",
+   ""
+  ],
+  [
+   "Elisha's Stew",
+   ""
+  ],
+  [
+   "A Boy's Lunch",
+   ""
+  ],
+  [
+   "Early Figs",
+   ""
+  ],
+  [
+   "Cluster of Eshcol Grapes",
+   ""
+  ],
+  [
+   "The King's Food",
+   ""
+  ],
+  [
+   "Spiritual Milk",
+   ""
+  ],
+  [
+   "Solid Food",
+   ""
+  ],
+  [
+   "Cumin",
+   ""
+  ],
+  [
+   "Daily Bread",
+   ""
+  ],
+  [
+   "Esther's Banquet",
+   ""
+  ],
+  [
+   "Belshazzar's Feast",
+   ""
+  ],
+  [
+   "Well Water",
+   ""
+  ],
+  [
+   "Honey Wafers",
+   ""
+  ],
+  [
+   "Sheep's Milk",
+   ""
+  ],
+  [
+   "Goat's Milk",
+   ""
+  ],
+  [
+   "Waterskin",
+   ""
+  ],
+  [
+   "A Grain of Wheat",
+   ""
+  ],
+  [
+   "Produce of the Land",
+   ""
+  ],
+  [
+   "Twenty Barley Loaves",
+   ""
+  ],
+  [
+   "Bread Dipped in Vinegar",
+   ""
+  ],
+  [
+   "Ten Loaves of Bread",
+   ""
+  ],
+  [
+   "Mixed Wine",
+   ""
+  ],
+  [
+   "Spiced Wine",
    ""
   ]
  ],
@@ -3993,6 +4489,222 @@
   [
    "Evangelist",
    ""
+  ],
+  [
+   "Army Commander",
+   ""
+  ],
+  [
+   "Commander of a Thousand",
+   ""
+  ],
+  [
+   "Captain of the Guard",
+   ""
+  ],
+  [
+   "Bodyguard",
+   ""
+  ],
+  [
+   "Eunuch",
+   ""
+  ],
+  [
+   "Temple Servant",
+   ""
+  ],
+  [
+   "Recorder",
+   ""
+  ],
+  [
+   "Landowner",
+   ""
+  ],
+  [
+   "Overseer",
+   ""
+  ],
+  [
+   "Teacher",
+   ""
+  ],
+  [
+   "Vineyard Owner",
+   ""
+  ],
+  [
+   "Prophetess",
+   ""
+  ],
+  [
+   "Sorcerer",
+   ""
+  ],
+  [
+   "Wise Man",
+   ""
+  ],
+  [
+   "Astrologer",
+   ""
+  ],
+  [
+   "Goldsmith",
+   ""
+  ],
+  [
+   "Silversmith",
+   ""
+  ],
+  [
+   "Weaver",
+   ""
+  ],
+  [
+   "Brickmaker",
+   ""
+  ],
+  [
+   "Builder",
+   ""
+  ],
+  [
+   "Woman Grinding Grain",
+   ""
+  ],
+  [
+   "Water Carrier",
+   ""
+  ],
+  [
+   "Woodcutter",
+   ""
+  ],
+  [
+   "Ship's Captain",
+   ""
+  ],
+  [
+   "Messenger",
+   ""
+  ],
+  [
+   "Runner",
+   ""
+  ],
+  [
+   "Harpist",
+   ""
+  ],
+  [
+   "Singer",
+   ""
+  ],
+  [
+   "Mourner",
+   ""
+  ],
+  [
+   "Cook",
+   ""
+  ],
+  [
+   "Grape Picker",
+   ""
+  ],
+  [
+   "Reaper",
+   ""
+  ],
+  [
+   "Sower",
+   ""
+  ],
+  [
+   "Gleaner",
+   ""
+  ],
+  [
+   "Sheep Shearer",
+   ""
+  ],
+  [
+   "Vineyard Keeper",
+   ""
+  ],
+  [
+   "Beggar",
+   ""
+  ],
+  [
+   "Archer",
+   ""
+  ],
+  [
+   "Slinger",
+   ""
+  ],
+  [
+   "Charioteer",
+   ""
+  ],
+  [
+   "Horseman",
+   ""
+  ],
+  [
+   "Spy",
+   ""
+  ],
+  [
+   "Ambassador",
+   ""
+  ],
+  [
+   "Roman Governor",
+   ""
+  ],
+  [
+   "Tetrarch",
+   ""
+  ],
+  [
+   "Emperor",
+   ""
+  ],
+  [
+   "Pearl Merchant",
+   ""
+  ],
+  [
+   "Perfumer",
+   ""
+  ],
+  [
+   "Oil Presser",
+   ""
+  ],
+  [
+   "Winepress Treader",
+   ""
+  ],
+  [
+   "Maidservant",
+   ""
+  ],
+  [
+   "Coppersmith",
+   ""
+  ],
+  [
+   "Treasurer",
+   ""
+  ],
+  [
+   "Rabbi",
+   ""
   ]
  ],
  "성경 속 숫자": [
@@ -4134,6 +4846,266 @@
   ],
   [
    "Two by Two",
+   ""
+  ],
+  [
+   "The One Who Returned",
+   ""
+  ],
+  [
+   "30\u00a0Pieces of Silver",
+   ""
+  ],
+  [
+   "5\u00a0Talents",
+   ""
+  ],
+  [
+   "1\u00a0Talent",
+   ""
+  ],
+  [
+   "70\u00a0Sent Out",
+   ""
+  ],
+  [
+   "120\u00a0Believers",
+   ""
+  ],
+  [
+   "David at 30",
+   ""
+  ],
+  [
+   "276\u00a0on the Ship",
+   ""
+  ],
+  [
+   "600,000\u00a0Men",
+   ""
+  ],
+  [
+   "14\u00a0Generations",
+   ""
+  ],
+  [
+   "12\u00a0Years of Bleeding",
+   ""
+  ],
+  [
+   "38\u00a0Years Ill",
+   ""
+  ],
+  [
+   "18\u00a0Years Bent Over",
+   ""
+  ],
+  [
+   "7\u00a0Demons",
+   ""
+  ],
+  [
+   "7\u00a0Deacons",
+   ""
+  ],
+  [
+   "4\u00a0Men Carrying the Paralytic",
+   ""
+  ],
+  [
+   "7\u00a0Trumpets",
+   ""
+  ],
+  [
+   "7\u00a0Bowls",
+   ""
+  ],
+  [
+   "12\u00a0Pearl Gates",
+   ""
+  ],
+  [
+   "24\u00a0Elders",
+   ""
+  ],
+  [
+   "Job's 3 Friends",
+   ""
+  ],
+  [
+   "10\u00a0Righteous People",
+   ""
+  ],
+  [
+   "10\u00a0Lepers",
+   ""
+  ],
+  [
+   "70\u00a0Elders",
+   ""
+  ],
+  [
+   "The Fourth Man in the Fire",
+   ""
+  ],
+  [
+   "450\u00a0Prophets of Baal",
+   ""
+  ],
+  [
+   "4\u00a0Days in the Tomb",
+   ""
+  ],
+  [
+   "3½\u00a0Years of Drought",
+   ""
+  ],
+  [
+   "Jesus at 12",
+   ""
+  ],
+  [
+   "Circumcised on the 8th Day",
+   ""
+  ],
+  [
+   "150\u00a0Days of Flood",
+   ""
+  ],
+  [
+   "Noah at 600",
+   ""
+  ],
+  [
+   "Abraham at 175",
+   ""
+  ],
+  [
+   "Sarah at 90",
+   ""
+  ],
+  [
+   "Moses at 80",
+   ""
+  ],
+  [
+   "Ark for 7 Months",
+   ""
+  ],
+  [
+   "Moses Hidden 3 Months",
+   ""
+  ],
+  [
+   "7\u00a0Years to Build the Temple",
+   ""
+  ],
+  [
+   "42\u00a0Months",
+   ""
+  ],
+  [
+   "Two Witnesses",
+   ""
+  ],
+  [
+   "70\u00a0Weeks",
+   ""
+  ],
+  [
+   "318\u00a0Trained Men",
+   ""
+  ],
+  [
+   "1,000\u00a0Burnt Offerings",
+   ""
+  ],
+  [
+   "3,000\u00a0Proverbs",
+   ""
+  ],
+  [
+   "30\u00a0Days Without Prayer",
+   ""
+  ],
+  [
+   "Daniel's 21-Day Fast",
+   ""
+  ],
+  [
+   "7\u00a0Days and Nights of Silence",
+   ""
+  ],
+  [
+   "100-Fold Harvest",
+   ""
+  ],
+  [
+   "Joseph at 17",
+   ""
+  ],
+  [
+   "10,000\u00a0Talents",
+   ""
+  ],
+  [
+   "100\u00a0Denarii",
+   ""
+  ],
+  [
+   "1\u00a0Denarius",
+   ""
+  ],
+  [
+   "2\u00a0Denarii",
+   ""
+  ],
+  [
+   "10\u00a0Minas",
+   ""
+  ],
+  [
+   "5\u00a0Husbands",
+   ""
+  ],
+  [
+   "2,000\u00a0Pigs",
+   ""
+  ],
+  [
+   "3\u00a0Shelters",
+   ""
+  ],
+  [
+   "700\u00a0Wives",
+   ""
+  ],
+  [
+   "Year of Jubilee",
+   ""
+  ],
+  [
+   "400\u00a0Years of Slavery",
+   ""
+  ],
+  [
+   "3\u00a0Days' Journey",
+   ""
+  ],
+  [
+   "7\u00a0Pairs of Clean Animals",
+   ""
+  ],
+  [
+   "39\u00a0Lashes",
+   ""
+  ],
+  [
+   "The Third Heaven",
+   ""
+  ],
+  [
+   "5\u00a0Wise Virgins",
    ""
   ]
  ]
