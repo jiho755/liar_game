@@ -121,6 +121,12 @@ details ol{margin:4px 0 0;padding-left:22px;font-size:17px}
 #landing .lb,#landing .lp{animation:lfBtn .8s ease-out 1.5s backwards}
 @media (prefers-reduced-motion:reduce){#landing .lt,#landing .lsheep,#landing .lb,#landing .lp{animation:none}}
 #sndbtn{position:fixed;z-index:9;top:calc(env(safe-area-inset-top) + 8px);right:calc(env(safe-area-inset-right) + 8px);width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%;background:rgba(74,106,52,.55);border:1.5px solid rgba(255,249,236,.35);display:flex;align-items:center;justify-content:center}
+#infobtn{position:fixed;z-index:9;top:calc(env(safe-area-inset-top) + 8px);right:calc(env(safe-area-inset-right) + 60px);width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%;background:rgba(74,106,52,.55);border:1.5px solid rgba(255,249,236,.35);display:flex;align-items:center;justify-content:center}
+#infobtn svg{display:block}#infobtn:active{transform:scale(.94)}
+.howmask{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(40,60,28,.86);animation:fade .15s}
+.howbox{width:100%;max-width:440px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.howbox h2{margin:0 0 4px;font-size:22px;color:var(--ink);text-shadow:none}
+.howbox .btn{background:var(--olive);color:var(--cream);box-shadow:0 3px 0 rgba(60,90,40,.35)}
 #sndbtn svg{display:block}
 #sndbtn:active{transform:scale(.94)}
 #sndbtn.off .w{display:none}#sndbtn:not(.off) .x{display:none}
@@ -147,6 +153,7 @@ html[lang="en"] .mcbtn,html[lang="en"] .wordbox,html[lang="en"] .card .big{overf
 <div id="bg" aria-hidden="true"></div>
 <div id="app"></div>
 <div id="langbtn" role="group" aria-label="언어 선택"><button type="button" data-l="ko" lang="ko" aria-label="한국어" aria-pressed="true">KO</button><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+<button id="infobtn" type="button" aria-label="게임 방법" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6" fill="none" stroke="#FFF9EC" stroke-width="1.9"/><circle cx="12" cy="7.9" r="1.25" fill="#FFF9EC"/><path d="M12 11v5.6" fill="none" stroke="#FFF9EC" stroke-width="2" stroke-linecap="round"/></svg></button>
 <button id="sndbtn" type="button" aria-label="소리 켜기/끄기" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#FFF9EC"/><g class="w" fill="none" stroke="#FFF9EC" stroke-width="1.9" stroke-linecap="round"><path d="M15.5 9.2a4.2 4.2 0 0 1 0 5.6"/><path d="M18 6.8a7.6 7.6 0 0 1 0 10.4"/></g><g class="x" fill="none" stroke="#FFF9EC" stroke-width="1.9" stroke-linecap="round"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></button>
 <script>
 /* 소리: Web Audio API로만 생성 (오디오 파일/외부 요청 없음) */
@@ -869,7 +876,7 @@ ko:{
  'setup.cat':'카테고리','cat.all':'전체',
  'cat.people':'인물','cat.places':'장소','cat.events':'사건','cat.parables':'비유·물건','cat.church':'교회 생활','cat.hymns':'찬양 제목',
  'cat.books':'성경 66권','cat.animals':'성경 속 동물','cat.foods':'성경 속 음식','cat.terms':'신앙 용어','cat.jobs':'성경 속 직업','cat.numbers':'성경 속 숫자',
- 'how.title':'게임 방법',
+ 'how.title':'게임 방법','how.close':'닫기',
  'how.1':'모두 제시어를 받지만 라이어만 제시어를 몰라요.<br>(카테고리는 모두 알아요)',
  'how.2':'무작위로 정해진 첫 번째 사람부터 시계 방향으로 돌아가며 제시어를 한 문장씩 설명해요.',
  'how.3':'라이어는 들키지 않게 아는 척 설명해요.',
@@ -903,7 +910,7 @@ en:{
  'setup.cat':'Category','cat.all':'All',
  'cat.people':'People','cat.places':'Places','cat.events':'Events','cat.parables':'Parables & Objects','cat.church':'Church Life','cat.hymns':'Hymns & Songs',
  'cat.books':'Books of the Bible','cat.animals':'Bible Animals','cat.foods':'Bible Foods','cat.terms':'Faith Terms','cat.jobs':'Occupations','cat.numbers':'Bible Numbers',
- 'how.title':'How to Play',
+ 'how.title':'How to Play','how.close':'Close',
  'how.1':'Everyone gets the secret word except the liar. (Everyone knows the category.)',
  'how.2':'Starting with a random player and going clockwise, everyone gives a one-sentence clue about the word.',
  'how.3':'The liar bluffs, pretending to know the word.',
@@ -948,6 +955,7 @@ function applyLangMeta(){
   document.documentElement.lang=LANG;
   document.title=t('title');
   const sb=document.getElementById('sndbtn');if(sb)sb.setAttribute('aria-label',t('sound'));
+  const ib=document.getElementById('infobtn');if(ib)ib.setAttribute('aria-label',t('how.title'));
   const lb=document.getElementById('langbtn');
   if(lb){lb.setAttribute('aria-label',t('lang.group'));lb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG?'true':'false'));}
 }
@@ -1016,6 +1024,18 @@ function homeBtn(){return '<div class="topbar"><button class="small" id="home">'
 function bindHome(){on('home',()=>dialog(t('home.confirm'),t('home.ok'),setupScreen));}
 
 /* language switch (landing/setup only: the toggle is hidden during a game) */
+/* 게임 방법: 우측 상단 ⓘ 버튼 → 팝업 */
+function howHTML(){return '<div class="card howbox"><h2>'+t('how.title')+'</h2><ol style="margin:0;padding-left:22px;font-size:17px;line-height:1.5"><li>'+t('how.1')+'</li><li>'+t('how.2')+'</li><li>'+t('how.3')+'</li><li>'+t('how.4')+'</li><li>'+t('how.5')+'</li></ol><p class="note" style="margin:4px 0 0">'+t('how.fool')+'</p><button class="btn olive" id="howx" style="margin-top:6px">'+t('how.close')+'</button></div>';}
+function closeHow(){const m=document.getElementById('howmask');if(m)m.remove();}
+function openHow(){
+  if(document.getElementById('howmask'))return;
+  const m=document.createElement('div');m.className='howmask';m.id='howmask';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label',t('how.title'));
+  m.innerHTML=howHTML();document.body.appendChild(m);
+  m.addEventListener('click',e=>{if(e.target===m)closeHow();});
+  document.getElementById('howx').onclick=closeHow;
+}
+document.getElementById('infobtn').addEventListener('click',openHow);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeHow();});
 function setLang(l){
   if((l!=='ko'&&l!=='en')||l===LANG)return;
   LANG=l;
@@ -1041,13 +1061,6 @@ function setupScreen(still){
   <div class="card"><div class="label">${t('setup.mode')}</div><div class="chips"><button class="chip" id="m1">${t('mode.normal')}</button><button class="chip" id="m2">${t('mode.fool')}</button></div><div class="note" id="mdesc" style="margin-top:8px"></div></div>
   <div class="card"><div class="label">${t('setup.cat')}</div><div class="chips" id="cats"></div></div>
   <div class="card"><div class="label">${t('setup.hint')}</div><div class="chips"><button class="chip" id="h1">${t('hint.on')}</button><button class="chip" id="h0">${t('hint.off')}</button></div><div class="note" id="hdesc" style="margin-top:8px"></div></div>
-  <details class="card" open><summary>${t('how.title')}</summary><ol>
-    <li>${t('how.1')}</li>
-    <li>${t('how.2')}</li>
-    <li>${t('how.3')}</li>
-    <li>${t('how.4')}</li>
-    <li>${t('how.5')}</li></ol>
-    <p class="note" style="margin:8px 0 0">${t('how.fool')}</p></details>
   <div class="spacer"></div>
   <button class="btn olive" id="go">${t('setup.go')}</button>`,'setup',still===true);
   const paint=()=>{
