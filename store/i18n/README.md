@@ -11,4 +11,4 @@
 - index.html 의 `/*VERSES_START*/ … /*VERSES_END*/` 블록은 `store/i18n/build_verses.py` 가 만든다 (`store/i18n/verses.json` 은 같은 내용의 사본).
 - 구절 표기(WORDS / WORDS_EN 의 두 번째 값)를 바꾸거나 단어를 추가하면 스크립트를 다시 돌린다:
   `python3 store/i18n/build_verses.py <thiagobodruk/bible 저장소 경로>` (ko_krv.json, en_kjv.json 사용)
-- 스크립트가 한/영 구절 표기가 같은 구절을 가리키는지 검사하고, 한 번에 보여줄 분량(약 140자)에서 자른다.
+- 스크립트가 한/영 구절 표기가 같은 구절을 가리키는지 검사하고, 한 번에 보여줄 분량(한국어 약 300자·영어 약 450자)에서 자른다.

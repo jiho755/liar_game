@@ -16,17 +16,17 @@ assert len(KO_BOOKS)==66 and len(EN_BOOKS)==66
 KO_IDX={b:i for i,b in enumerate(KO_BOOKS)}; EN_IDX={b:i for i,b in enumerate(EN_BOOKS)}
 load=lambda f:json.load(open(os.path.join(BIB,'json',f),encoding='utf-8-sig'))
 KRV=load('ko_krv.json'); KJV=load('en_kjv.json')
-MAXC=140
+MAXC={'ko':300,'en':450}   # 한 화면에 보여줄 최대 글자 수(영어는 글이 길어 더 넉넉히)
 def parse(ref,idx):
     m=re.match(r'^(.+?) (\d+):(\d+)(?:-(\d+))?$',ref); b,c,v1,v2=m.groups()
     return idx[b],int(c),int(v1),int(v2 or v1)
-def text(bible,bi,c,v1,v2):
+def text(bible,bi,c,v1,v2,cap):
     ch=bible[bi]['chapters'][c-1]; out=[]; n=0; trunc=False
     for v in range(v1,v2+1):
         t=re.sub(r'\s+',' ',ch[v-1]).strip()
-        if out and n+len(t)>MAXC: trunc=True; break
-        if not out and len(t)>MAXC:
-            t=t[:MAXC].rsplit(' ',1)[0]; trunc=True
+        if out and n+len(t)>cap: trunc=True; break
+        if not out and len(t)>cap:
+            t=t[:cap].rsplit(' ',1)[0]; trunc=True
         out.append(t); n+=len(t)+1
     s=' '.join(out)
     if v1+len(out)-1<v2: trunc=True
@@ -43,7 +43,7 @@ ko={};en={}
 for kr,er in pairs:
     pk=parse(kr,KO_IDX); pe=parse(er,EN_IDX)
     assert pk==pe,(kr,er)  # 한/영 구절 표기가 같은 구절을 가리키는지
-    ko[kr]=text(KRV,*pk); en[er]=text(KJV,*pe)
+    ko[kr]=text(KRV,*pk,MAXC['ko']); en[er]=text(KJV,*pe,MAXC['en'])
 json.dump({'ko':ko,'en':en},open(os.path.join(ROOT,'store/i18n/verses.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=0)
 dump=lambda d:json.dumps(d,ensure_ascii=False,separators=(',',':'))
 block='/*VERSES_START*/\nconst VERSES_KO='+dump(ko)+';\nconst VERSES_EN='+dump(en)+';\n/*VERSES_END*/'
