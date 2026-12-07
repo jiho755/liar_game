@@ -86,6 +86,8 @@ details ol{margin:4px 0 0;padding-left:22px;font-size:17px}
 .small{font-size:16px;min-height:44px;padding:6px 14px;color:var(--cream2);text-decoration:underline;font-weight:500}
 .verse{font-size:18px;font-weight:700;color:var(--ink);opacity:.8;margin-top:6px}
 .vtext{font-size:14px;line-height:1.5;font-weight:500;color:var(--ink);opacity:.85;margin-top:4px;word-break:keep-all;text-align:center}
+.vcard{margin-top:14px;padding:12px 16px;text-align:center}
+.vcard .verse{margin-top:0}
 .vsrc{font-size:11px;opacity:.5;margin-top:4px}
 .note{font-size:16px;color:var(--cream2);font-weight:500;text-shadow:0 1px 0 rgba(40,70,25,.4)}
 .card .note{color:var(--ink2);text-shadow:none;font-weight:400}
@@ -1091,6 +1093,7 @@ function revealScreen(){
     <div class="label" style="margin:0">${t('rev.word')}</div>
     <div class="cat">${t('rev.cat',{cat:esc(catName(g.cat))})}</div>
     <div class="wordbox">${isLiar?(g.fool?esc(g.fool):t('rev.liar')):esc(g.word)}</div>
+    ${!isLiar&&g.verse?'<div class="card vcard">'+vRef()+'</div>':''}
   </div>
   <button class="btn" id="hide">${t('rev.hide')}</button>`);
   on('hide',()=>{
