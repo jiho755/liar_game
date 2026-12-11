@@ -141,7 +141,12 @@ jobs:
           s = open(p, encoding='utf-8').read()
           meta = '<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="%s"/>' % app_id
           # 가족(Families) 정책: 어린이 대상 앱은 AD_ID 권한을 요청하면 안 된다 -> 광고 SDK 가 병합해 넣는 권한을 제거
-          perm = '<uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"/>'
+          # (Privacy Sandbox 의 ACCESS_ADSERVICES_AD_ID / ATTRIBUTION / TOPICS 권한도 광고 ID 관련이라 함께 제거)
+          perm = '\n    '.join('<uses-permission android:name="%s" tools:node="remove"/>' % n for n in (
+              'com.google.android.gms.permission.AD_ID',
+              'android.permission.ACCESS_ADSERVICES_AD_ID',
+              'android.permission.ACCESS_ADSERVICES_ATTRIBUTION',
+              'android.permission.ACCESS_ADSERVICES_TOPICS'))
           if 'xmlns:tools=' not in s:
               s = re.sub(r'<manifest\b', '<manifest xmlns:tools="http://schemas.android.com/tools"', s, count=1)
           if 'com.google.android.gms.ads.APPLICATION_ID' not in s:
@@ -264,8 +269,8 @@ jobs:
           [ -n "$M" ] || { echo "::error::병합된 AndroidManifest.xml 을 찾지 못했습니다" >&2; exit 1; }
           echo "merged manifest: $M"
           grep -n "permission" "$M" || true
-          if grep -q "com.google.android.gms.permission.AD_ID" "$M"; then
-            echo "::error::병합된 매니페스트에 AD_ID 권한이 남아 있습니다 (가족 정책 위반)" >&2; exit 1
+          if grep -qE "permission.AD_ID|ACCESS_ADSERVICES" "$M"; then
+            echo "::error::병합된 매니페스트에 광고 ID 관련 권한이 남아 있습니다 (가족 정책 위반)" >&2; exit 1
           fi
           echo "OK: AD_ID 권한 없음"
 
