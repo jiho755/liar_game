@@ -128,7 +128,7 @@ jobs:
           # 기본(한국어) 이름은 그대로여야 한다
           grep -qF "<string name=\"app_name\">${APP_NAME}</string>" "$RES/values/strings.xml" || { echo "::error::기본 app_name 이 ${APP_NAME} 이 아닙니다" >&2; exit 1; }
 
-      - name: Inject AdMob app id + AD_ID permission into AndroidManifest
+      - name: Inject AdMob app id and remove AD_ID permission (Families) in AndroidManifest
         working-directory: app/android
         env:
           ADMOB_APP_ID: ca-app-pub-9944205919298185~2722909717
@@ -140,7 +140,10 @@ jobs:
           p = 'app/src/main/AndroidManifest.xml'
           s = open(p, encoding='utf-8').read()
           meta = '<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="%s"/>' % app_id
-          perm = '<uses-permission android:name="com.google.android.gms.permission.AD_ID"/>'
+          # 가족(Families) 정책: 어린이 대상 앱은 AD_ID 권한을 요청하면 안 된다 -> 광고 SDK 가 병합해 넣는 권한을 제거
+          perm = '<uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"/>'
+          if 'xmlns:tools=' not in s:
+              s = re.sub(r'<manifest\b', '<manifest xmlns:tools="http://schemas.android.com/tools"', s, count=1)
           if 'com.google.android.gms.ads.APPLICATION_ID' not in s:
               m = re.search(r'<application\b[^>]*>', s)
               if not m or m.group(0).endswith('/>'):
@@ -172,7 +175,8 @@ jobs:
           grep -qF 'android:name="com.google.android.gms.ads.APPLICATION_ID"' "$M" || { echo "::error::APPLICATION_ID meta-data 주입 실패" >&2; exit 1; }
           grep -qF "android:value=\"${ADMOB_APP_ID}\"" "$M" || { echo "::error::AdMob 앱 ID 값 확인 실패" >&2; exit 1; }
           grep -qF 'android:scheme="bibleliar"' "$M" || { echo "::error::bibleliar 딥링크 intent-filter 주입 실패" >&2; exit 1; }
-          grep -qF 'android:name="com.google.android.gms.permission.AD_ID"' "$M" || { echo "::error::AD_ID 권한 주입 실패" >&2; exit 1; }
+          grep -qF 'android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"' "$M" || { echo "::error::AD_ID 권한 제거 표시 주입 실패" >&2; exit 1; }
+          grep -qF 'xmlns:tools=' "$M" || { echo "::error::tools 네임스페이스 주입 실패" >&2; exit 1; }
           python3 -c "import xml.dom.minidom,sys; xml.dom.minidom.parse('$M')" || { echo "::error::AndroidManifest.xml 이 올바른 XML 이 아닙니다" >&2; exit 1; }
 
       - name: Set versionCode / versionName / targetSdk
@@ -251,6 +255,19 @@ jobs:
           else
             echo "proguard mapping.txt 없음 (minifyEnabled false 이므로 정상)"
           fi
+
+      - name: Verify AD_ID permission is NOT in the merged manifest (Families)
+        working-directory: app/android
+        run: |
+          set -euo pipefail
+          M="$(find app/build/intermediates -path '*merged_manifests*release*' -name AndroidManifest.xml | head -1)"
+          [ -n "$M" ] || { echo "::error::병합된 AndroidManifest.xml 을 찾지 못했습니다" >&2; exit 1; }
+          echo "merged manifest: $M"
+          grep -n "permission" "$M" || true
+          if grep -q "com.google.android.gms.permission.AD_ID" "$M"; then
+            echo "::error::병합된 매니페스트에 AD_ID 권한이 남아 있습니다 (가족 정책 위반)" >&2; exit 1
+          fi
+          echo "OK: AD_ID 권한 없음"
 
       - name: Verify AAB signature
         if: steps.sign.outputs.signed == 'true'

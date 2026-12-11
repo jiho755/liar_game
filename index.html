@@ -469,19 +469,14 @@ function call(name,opts){
 }
 function listen(ev,fn){try{var r=P.addListener(ev,function(){try{fn.apply(null,arguments);}catch(e){}});if(r&&r.catch)r.catch(function(){});}catch(e){}}
 
-/* ---- 동의(UMP) -> 초기화 -> 미리 불러오기 ---- */
+/* ---- 초기화 -> 미리 불러오기 ----
+   Google Play 가족(Families) 정책: 어린이 대상 앱이므로 아동 대상 처리(COPPA/TFUA)로 초기화하고
+   광고 등급을 '전체 이용가(General)'로 제한한다. 맞춤 광고·광고 ID 는 쓰지 않으므로 동의(UMP) 절차도 두지 않는다. */
 function init(){
   if(state!=='idle'||attempts>=3)return;
   state='busy';attempts++;
-  call('requestConsentInfo',{}).then(function(info){
-    if(info&&info.isConsentFormAvailable&&info.status==='REQUIRED'){
-      return call('showConsentForm').then(function(i2){return i2||info;});
-    }
-    return info;
-  }).then(function(info){
-    if(info&&info.canRequestAds===false){state='dead';return;}
-    return call('initialize',{}).then(function(){},function(){}).then(function(){state='ready';preload();});
-  }).catch(function(){if(state==='busy')state='idle';});
+  call('initialize',{tagForChildDirectedTreatment:true,tagForUnderAgeOfConsent:true,maxAdContentRating:'General'})
+    .then(function(){state='ready';preload();},function(){state='idle';});
 }
 function preload(){
   try{
