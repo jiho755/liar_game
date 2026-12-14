@@ -30,7 +30,7 @@ jobs:
           npm init -y >/dev/null
           npm i @capacitor/core @capacitor/cli @capacitor/android
           mkdir www && cp ../index.html www/index.html
-          npx cap init "라이어 게임 - 성경 버전" com.jiho755.bibleliar --web-dir www
+          npx cap init "성경 라이어" com.jiho755.bibleliar --web-dir www
           npx cap add android
           npm i -D @capacitor/assets
           npx @capacitor/assets generate --android --assetPath ../assets
@@ -49,7 +49,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-latest
-          name: 라이어 게임 - 성경 버전 APK (최신)
+          name: 성경 라이어 APK (최신)
           body: main 브랜치에 올라온 최신 index.html로 자동 빌드한 테스트용 APK예요.
           make_latest: true
           files: bible-liar.apk
