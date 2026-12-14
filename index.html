@@ -20,7 +20,7 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#6F9650">
-<title>성경 라이어 게임</title>
+<title>라이어 게임 - 성경 버전</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -107,7 +107,7 @@ details ol{margin:4px 0 0;padding-left:22px;font-size:17px}
 #landing{position:fixed;inset:0;z-index:5;background:#6F9650;overflow:hidden;font-family:'Jua','Noto Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;-webkit-user-select:none;user-select:none}
 #landing svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #landing .lt{position:absolute;left:0;right:0;top:13%;text-align:center;padding:0 16px;pointer-events:none}
-#landing .lt1{font-size:clamp(36px,10.5vw,46px);line-height:1.15;color:#FFF9EC;text-shadow:0 2px 0 rgba(60,90,40,.35)}
+#landing .lt1{white-space:pre-line;font-size:clamp(36px,10.5vw,46px);line-height:1.15;color:#FFF9EC;text-shadow:0 2px 0 rgba(60,90,40,.35)}
 #landing .lt2{font-size:clamp(15px,4.3vw,19px);color:#E6F0D8;margin-top:8px}
 #landing .lb{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + clamp(48px,9vh,84px));width:min(calc(100% - 100px),320px);min-height:52px;border:0;border-radius:99px;background:#FFF9EC;color:#4A6A34;font-family:inherit;font-size:clamp(18px,5vw,21px);padding:12px;cursor:pointer;box-shadow:0 3px 0 rgba(60,90,40,.35)}
 #landing .lb:active{transform:translateX(-50%) translateY(1px)}
@@ -143,8 +143,8 @@ html[lang="en"] #cats .chip{font-size:16px;padding:8px 6px;border-radius:16px}
 html[lang="en"] .mcbtn,html[lang="en"] .wordbox,html[lang="en"] .card .big{overflow-wrap:anywhere;hyphens:auto}
 @media (max-width:370px){html[lang="en"] .mcbtn{font-size:17px;padding:10px 6px}html[lang="en"] .wordbox{font-size:30px}html[lang="en"] .card .big{font-size:32px!important}html[lang="en"] #cats .chip{font-size:14.5px;padding:8px 2px}}
 @media (max-width:340px){html[lang="en"] .mcbtn{font-size:15px;padding:10px 4px}html[lang="en"] #cats .chip{font-size:13.5px}}
-@media (max-width:380px){h1{padding:0 48px;font-size:26px;white-space:nowrap}.label{word-break:keep-all}}
-@media (max-width:340px){h1{font-size:24px}}
+@media (max-width:380px){h1{padding:0 12px;font-size:24px;text-wrap:balance}.label{word-break:keep-all}}
+@media (max-width:340px){h1{font-size:22px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
@@ -861,9 +861,9 @@ const AD=window.LiarAds||{finished(){},gate(n){return n();}}; // 광고 모듈�
 /* ---------- i18n: 모든 화면 문구. 값은 문자열({name} 치환) 또는 함수(params). 한국어 문구는 원문 그대로 ---------- */
 const I18N={
 ko:{
- 'title':'성경 라이어 게임','sound':'소리 켜기/끄기','lang.group':'언어 선택',
- 'land.t1':'성경 라이어','land.t2':'우리 중에 검은 양이 있다','land.start':'게임 시작','land.priv':'개인정보처리방침','land.aria':'풀밭의 양 떼 애니메이션',
- 'setup.title':'📖 성경 라이어 게임','setup.sub':'폰 한 대로 함께 즐기는 말씀 게임',
+ 'title':'라이어 게임 - 성경 버전','sound':'소리 켜기/끄기','lang.group':'언어 선택',
+ 'land.t1':'라이어 게임\n성경 버전','land.t2':'우리 중에 검은 양이 있다','land.start':'게임 시작','land.priv':'개인정보처리방침','land.aria':'풀밭의 양 떼 애니메이션',
+ 'setup.title':'📖 라이어 게임 - 성경 버전','setup.sub':'폰 한 대로 함께 즐기는 말씀 게임',
  'setup.players':'인원 수','players.n':'{n}명',
  'setup.liars':'라이어 수','setup.liarsNote':'(2명은 6인 이상, 3명은 10인 이상)','liars.chip':'{c}명',
  'setup.mode':'모드','setup.hint':'관련 구절','hint.on':'보여주기','hint.off':'숨기기','hint.on.desc':'시민이 제시어를 확인할 때 관련 성경 구절도 함께 보여줘요','hint.off.desc':'제시어만 보여줘요 (구절은 정답 공개 때만 나와요)','mode.normal':'일반','mode.fool':'바보',
@@ -895,9 +895,9 @@ ko:{
  'res.again':'같은 설정으로 다시','res.cfg':'설정 바꾸기'
 },
 en:{
- 'title':'Bible Liar','sound':'Toggle sound','lang.group':'Language',
- 'land.t1':'Bible Liar','land.t2':'There’s a black sheep among us','land.start':'Start Game','land.priv':'Privacy Policy','land.aria':'Animation of a flock of sheep in a meadow',
- 'setup.title':'📖 Bible Liar','setup.sub':'A Bible party game on one phone',
+ 'title':'Liar Game - Bible Edition','sound':'Toggle sound','lang.group':'Language',
+ 'land.t1':'Liar Game\nBible Edition','land.t2':'There’s a black sheep among us','land.start':'Start Game','land.priv':'Privacy Policy','land.aria':'Animation of a flock of sheep in a meadow',
+ 'setup.title':'📖 Liar Game\u00a0- Bible Edition','setup.sub':'A Bible party game on one phone',
  'setup.players':'Players','players.n':'{n}',
  'setup.liars':'Liars','setup.liarsNote':'(2 liars need 6+ players, 3 need 10+)','liars.chip':'{c}',
  'setup.mode':'Mode','setup.hint':'Bible verse','hint.on':'Show','hint.off':'Hide','hint.on.desc':'Citizens also see a related Bible verse when they check the word.','hint.off.desc':'Only the word is shown (the verse appears only at the final reveal).','mode.normal':'Normal','mode.fool':'Undercover',
