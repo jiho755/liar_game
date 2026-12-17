@@ -69,7 +69,7 @@ jobs:
         run: |
           set -euo pipefail
           TEST_ID="ca-app-pub-3940256099942544/1033173712"
-          REAL_ID="ca-app-pub-9944205919298185/9367382100"
+          REAL_ID="ca-app-pub-9944205919298185/3255426016"
           if [ "${GITHUB_EVENT_NAME:-}" = "workflow_dispatch" ] && [ "${REAL_ADS:-}" = "true" ]; then
             echo "id=$REAL_ID" >> "$GITHUB_OUTPUT"
             echo "::notice::AdMob 전면 광고: 진짜 광고 ID 사용 ($REAL_ID)"
@@ -246,7 +246,7 @@ jobs:
           AAB="$(ls app/build/outputs/bundle/release/*.aab | head -1)"
           mkdir -p "$GITHUB_WORKSPACE/out"
           ADTAG=""
-          if [ "${{ steps.ads.outputs.id }}" != "ca-app-pub-9944205919298185/9367382100" ]; then ADTAG="-TESTADS"; fi
+          if [ "${{ steps.ads.outputs.id }}" != "ca-app-pub-9944205919298185/3255426016" ]; then ADTAG="-TESTADS"; fi
           if [ "${{ steps.sign.outputs.signed }}" = "true" ]; then
             OUT="$GITHUB_WORKSPACE/out/bible-liar-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}${ADTAG}-signed.aab"
           else
