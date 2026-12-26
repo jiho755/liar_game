@@ -1,0 +1,221 @@
+name: Build iOS
+
+# iOS 빌드 (android.yml / store.yml 과는 별개). 저장소에는 ios 폴더를 커밋하지 않고, 빌드할 때마다 Capacitor 로 새로 만든다.
+#  - 시크릿이 없으면: 서명 없이 iOS 시뮬레이터용으로 빌드만 해서 "컴파일이 되는지" 확인한다.
+#  - App Store Connect API 키 시크릿(APPSTORE_KEY_ID, APPSTORE_ISSUER_ID, APPSTORE_KEY_P8)과
+#    변수 APPLE_TEAM_ID 가 있고 upload_testflight 를 체크하면: 자동 서명으로 아카이브 후 TestFlight 에 올린다.
+#  - 광고: iOS 용 AdMob 앱/광고 단위를 만들기 전에는 구글 테스트 ID 를 쓴다.
+#    만든 뒤 저장소 변수 IOS_ADMOB_APP_ID, IOS_ADMOB_INTERSTITIAL_ID 를 넣고 real_ads 를 체크하면 진짜 광고.
+on:
+  push:
+    branches: [ios]
+    paths: ['.github/workflows/ios.yml', 'index.html', 'store/prepare.sh', 'assets/**']
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'CFBundleShortVersionString (비우면 1.0.<run_number>)'
+        required: false
+        default: ''
+      real_ads:
+        description: '진짜 iOS AdMob ID 사용 (저장소 변수 IOS_ADMOB_APP_ID / IOS_ADMOB_INTERSTITIAL_ID 필요)'
+        type: boolean
+        required: false
+        default: false
+      upload_testflight:
+        description: '서명 후 TestFlight 에 업로드 (API 키 시크릿 필요)'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    env:
+      APP_NAME: 성경 라이어
+      APP_ID: com.jiho755.bibleliar
+      TEST_APP_ID: ca-app-pub-3940256099942544~1458002511
+      TEST_INTERSTITIAL_ID: ca-app-pub-3940256099942544/4411468910
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          node -v
+          sw_vers
+
+      - name: Compute version
+        id: ver
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version_name }}
+        run: |
+          set -euo pipefail
+          CODE="${{ github.run_number }}"
+          NAME="${INPUT_VERSION#v}"
+          if [[ ! "$NAME" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]]; then
+            [[ -n "$NAME" ]] && echo "::warning::버전 '$NAME' 은 숫자.숫자.숫자 형식이어야 해서 기본값을 씁니다"
+            NAME="1.0.${CODE}"
+          fi
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "version=$NAME build=$CODE"
+
+      - name: Choose AdMob IDs (iOS)
+        id: ads
+        env:
+          REAL_ADS: ${{ github.event.inputs.real_ads }}
+          VAR_APP_ID: ${{ vars.IOS_ADMOB_APP_ID }}
+          VAR_INTERSTITIAL_ID: ${{ vars.IOS_ADMOB_INTERSTITIAL_ID }}
+        run: |
+          set -euo pipefail
+          APP="$TEST_APP_ID"; UNIT="$TEST_INTERSTITIAL_ID"
+          if [ "${GITHUB_EVENT_NAME:-}" = "workflow_dispatch" ] && [ "${REAL_ADS:-}" = "true" ]; then
+            if [ -z "${VAR_APP_ID:-}" ] || [ -z "${VAR_INTERSTITIAL_ID:-}" ]; then
+              echo "::error::real_ads 를 쓰려면 저장소 변수 IOS_ADMOB_APP_ID, IOS_ADMOB_INTERSTITIAL_ID 를 먼저 넣어야 합니다"; exit 1
+            fi
+            APP="$VAR_APP_ID"; UNIT="$VAR_INTERSTITIAL_ID"
+            echo "::notice::iOS AdMob: 진짜 ID 사용"
+          else
+            echo "::notice::iOS AdMob: 구글 테스트 ID 사용"
+          fi
+          [[ "$APP" =~ ^ca-app-pub-[0-9]{16}~[0-9]{10}$ ]] || { echo "::error::앱 ID 형식 오류"; exit 1; }
+          [[ "$UNIT" =~ ^ca-app-pub-[0-9]{16}/[0-9]{10}$ ]] || { echo "::error::광고 단위 ID 형식 오류"; exit 1; }
+          echo "app=$APP" >> "$GITHUB_OUTPUT"
+          echo "unit=$UNIT" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare www (loader 제거 + 로컬 폰트 + 광고 설정)
+        env:
+          ADMOB_INTERSTITIAL_ID: ${{ steps.ads.outputs.unit }}
+        run: bash store/prepare.sh
+
+      - name: Generate Capacitor iOS project
+        run: |
+          set -euo pipefail
+          mkdir app && cd app
+          npm init -y >/dev/null
+          npm i @capacitor/core@^8 @capacitor/cli@^8 @capacitor/ios@^8
+          npm i @capacitor-community/admob@^8.4.2
+          mkdir www && cp -r ../store/www/. www/
+          npx cap init "$APP_NAME" "$APP_ID" --web-dir www
+          npx cap add ios
+          npm i -D @capacitor/assets
+          npx @capacitor/assets generate --ios --assetPath ../assets
+          npx cap sync ios
+          ls ios/App
+          cat capacitor.config.* || true
+
+      - name: Configure Info.plist
+        working-directory: app/ios/App/App
+        env:
+          ADMOB_APP_ID: ${{ steps.ads.outputs.app }}
+          DISPLAY_NAME: ${{ env.APP_NAME }}
+        run: |
+          set -euo pipefail
+          P=Info.plist
+          PB=/usr/libexec/PlistBuddy
+          setkey () { # setkey <key> <type> <value>
+            "$PB" -c "Delete :$1" "$P" 2>/dev/null || true
+            "$PB" -c "Add :$1 $2 $3" "$P"
+          }
+          setkey CFBundleDisplayName string "$DISPLAY_NAME"
+          setkey GADApplicationIdentifier string "$ADMOB_APP_ID"
+          setkey ITSAppUsesNonExemptEncryption bool false
+          setkey UIRequiresFullScreen bool true
+          for K in UISupportedInterfaceOrientations "UISupportedInterfaceOrientations~ipad"; do
+            "$PB" -c "Delete :$K" "$P" 2>/dev/null || true
+            "$PB" -c "Add :$K array" "$P"
+            "$PB" -c "Add :$K:0 string UIInterfaceOrientationPortrait" "$P"
+          done
+          # 광고 ID(IDFA) 추적을 하지 않으므로 NSUserTrackingUsageDescription 은 넣지 않는다.
+          "$PB" -c "Print" "$P" | grep -E "CFBundleDisplayName|GADApplicationIdentifier|ITSAppUsesNonExemptEncryption|UIRequiresFullScreen|UIInterfaceOrientation"
+          plutil -lint "$P"
+
+      - name: Build for iOS Simulator (unsigned check)
+        working-directory: app
+        run: |
+          set -euo pipefail
+          if [ -d ios/App/App.xcworkspace ]; then TARGET=(-workspace ios/App/App.xcworkspace); else TARGET=(-project ios/App/App.xcodeproj); fi
+          xcodebuild "${TARGET[@]}" -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            MARKETING_VERSION="${{ steps.ver.outputs.name }}" \
+            CURRENT_PROJECT_VERSION="${{ steps.ver.outputs.code }}" \
+            build | tee "$RUNNER_TEMP/sim-build.log" | tail -n 40
+          test "${PIPESTATUS[0]}" -eq 0
+
+      - name: Check TestFlight prerequisites
+        id: tf
+        env:
+          WANT_UPLOAD: ${{ github.event.inputs.upload_testflight }}
+          KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+          KEY_P8: ${{ secrets.APPSTORE_KEY_P8 }}
+          TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          if [ "${WANT_UPLOAD:-}" != "true" ]; then echo "run=false" >> "$GITHUB_OUTPUT"; echo "::notice::upload_testflight 를 체크하지 않아 서명/업로드는 건너뜁니다"; exit 0; fi
+          if [ -z "${KEY_ID:-}" ] || [ -z "${ISSUER_ID:-}" ] || [ -z "${KEY_P8:-}" ] || [ -z "${TEAM_ID:-}" ]; then
+            echo "::error::TestFlight 업로드에는 시크릿 APPSTORE_KEY_ID, APPSTORE_ISSUER_ID, APPSTORE_KEY_P8 와 변수 APPLE_TEAM_ID 가 모두 필요합니다"; exit 1
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+
+      - name: Archive, sign (automatic) and upload to TestFlight
+        if: steps.tf.outputs.run == 'true'
+        working-directory: app
+        env:
+          KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+          KEY_P8: ${{ secrets.APPSTORE_KEY_P8 }}
+          TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/keys"
+          KEY_PATH="$RUNNER_TEMP/keys/AuthKey_${KEY_ID}.p8"
+          printf '%s\n' "$KEY_P8" > "$KEY_PATH"
+          chmod 600 "$KEY_PATH"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID")
+          if [ -d ios/App/App.xcworkspace ]; then TARGET=(-workspace ios/App/App.xcworkspace); else TARGET=(-project ios/App/App.xcodeproj); fi
+          xcodebuild "${TARGET[@]}" -scheme App -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            MARKETING_VERSION="${{ steps.ver.outputs.name }}" \
+            CURRENT_PROJECT_VERSION="${{ steps.ver.outputs.code }}" \
+            "${AUTH[@]}" archive | tee "$RUNNER_TEMP/archive.log" | tail -n 30
+          test "${PIPESTATUS[0]}" -eq 0
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${TEAM_ID}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" "${AUTH[@]}" | tee "$RUNNER_TEMP/export.log" | tail -n 30
+          test "${PIPESTATUS[0]}" -eq 0
+          echo "::notice::App Store Connect 업로드 요청 완료 - TestFlight 에서 처리(보통 10~30분) 후 나타납니다"
+
+      - name: Upload build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-logs-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}
+          path: |
+            ${{ runner.temp }}/*.log
+            app/ios/App/App/Info.plist
+          if-no-files-found: ignore
