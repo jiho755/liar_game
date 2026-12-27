@@ -154,6 +154,12 @@ jobs:
             build | tee "$RUNNER_TEMP/sim-build.log" | tail -n 40
           test "${PIPESTATUS[0]}" -eq 0
 
+      - name: Show built device family (iPhone only?)
+        run: |
+          P="$(find ~/Library/Developer/Xcode/DerivedData -path '*Debug-iphonesimulator/App.app/Info.plist' | head -1)"
+          echo "plist: $P"
+          plutil -p "$P" | grep -E -A3 "UIDeviceFamily|UIRequiresFullScreen|UISupportedInterfaceOrientations" || true
+
       - name: Check TestFlight prerequisites
         id: tf
         env:
