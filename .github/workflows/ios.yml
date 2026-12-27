@@ -182,8 +182,14 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/keys"
           KEY_PATH="$RUNNER_TEMP/keys/AuthKey_${KEY_ID}.p8"
-          printf '%s\n' "$KEY_P8" > "$KEY_PATH"
+          # 시크릿에 붙여 넣을 때 줄바꿈이 사라지거나 머리말/꼬리말이 빠져도 읽히도록 PEM 을 다시 만든다.
+          BODY="$(printf '%s' "$KEY_P8" | tr -d '\r' | sed -E 's/-----(BEGIN|END) PRIVATE KEY-----//g' | tr -d ' \n\t')"
+          if ! printf '%s' "$BODY" | grep -Eq '^[A-Za-z0-9+/=]{150,}$'; then
+            echo "::error::APPSTORE_KEY_P8 내용이 .p8 키 형식이 아닙니다(길이 ${#BODY}). .p8 파일을 메모장으로 열어 전체를 다시 복사해 등록해 주세요"; exit 1
+          fi
+          { echo "-----BEGIN PRIVATE KEY-----"; printf '%s' "$BODY" | fold -w 64; echo; echo "-----END PRIVATE KEY-----"; } > "$KEY_PATH"
           chmod 600 "$KEY_PATH"
+          openssl pkey -in "$KEY_PATH" -noout || { echo "::error::p8 키를 해석하지 못했습니다. 파일 전체를 복사했는지 확인해 주세요"; exit 1; }
           AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID")
           if [ -d ios/App/App.xcworkspace ]; then TARGET=(-workspace ios/App/App.xcworkspace); else TARGET=(-project ios/App/App.xcodeproj); fi
           xcodebuild "${TARGET[@]}" -scheme App -configuration Release -sdk iphoneos \
