@@ -53,7 +53,7 @@
 **Name**: `Bible Liar`
 **Subtitle**: `Pass-the-phone Bible game`
 **Promotional text**: `There's a black sheep among us! Pass one phone around, describe the secret Bible word, and catch the liar. 3-15 players, no internet needed.`
-**Keywords**: `party game,church,youth group,icebreaker,scripture,group game,word game,family,retreat,christian,faith`
+**Keywords**: `party game,church,youth group,icebreaker,scripture,group game,word game,family,retreat,christian`
 **Description**:
 ```
 There's a black sheep among us! All you need is one phone for this Bible party game, perfect for church groups, retreats, small groups, and family dinners.
