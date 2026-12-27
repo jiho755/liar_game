@@ -170,6 +170,34 @@ jobs:
           fi
           echo "run=true" >> "$GITHUB_OUTPUT"
 
+      - name: Diagnose App Store Connect API key
+        if: steps.tf.outputs.run == 'true'
+        continue-on-error: true
+        env:
+          KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+          KEY_P8: ${{ secrets.APPSTORE_KEY_P8 }}
+        run: |
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography 2>&1 | tail -1 || true
+          python3 - <<'PY'
+          import os, re, time, json, urllib.request, urllib.error
+          kid=os.environ['KEY_ID']; iss=os.environ['ISSUER_ID']; raw=os.environ['KEY_P8']
+          print('KEY_ID 형식(영문대문자+숫자 10자):', bool(re.fullmatch(r'[A-Z0-9]{10}', kid)), '길이', len(kid), '앞뒤공백', kid!=kid.strip())
+          print('ISSUER_ID 형식(UUID):', bool(re.fullmatch(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', iss.strip().lower())), '길이', len(iss), '앞뒤공백', iss!=iss.strip())
+          body=re.sub(r'-----(BEGIN|END) PRIVATE KEY-----','',raw.replace('\r','')); body=re.sub(r'\s','',body)
+          pem='-----BEGIN PRIVATE KEY-----\n'+'\n'.join(body[i:i+64] for i in range(0,len(body),64))+'\n-----END PRIVATE KEY-----\n'
+          import jwt
+          tok=jwt.encode({'iss':iss.strip(),'iat':int(time.time()),'exp':int(time.time())+600,'aud':'appstoreconnect-v1'},pem,algorithm='ES256',headers={'kid':kid.strip()})
+          req=urllib.request.Request('https://api.appstoreconnect.apple.com/v1/apps?limit=1',headers={'Authorization':'Bearer '+tok})
+          try:
+              r=urllib.request.urlopen(req,timeout=30); print('Apple API 응답: HTTP',r.status,'-> 키/Key ID/Issuer ID 모두 정상')
+          except urllib.error.HTTPError as e:
+              d=e.read().decode('utf-8','ignore')
+              try: errs=[(x.get('code'),x.get('title'),x.get('detail')) for x in json.loads(d).get('errors',[])]
+              except Exception: errs=d[:300]
+              print('Apple API 응답: HTTP',e.code,errs)
+          PY
+
       - name: Archive, sign (automatic) and upload to TestFlight
         if: steps.tf.outputs.run == 'true'
         working-directory: app
